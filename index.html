@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUGAS AKHIR-MUHAMMAD ROBBANI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <div class="calculator">
+            <div class="display-container">
+                <div class="history-preview" id="history-preview"></div>
+                <input type="text" id="display" readonly placeholder="0">
+            </div>
+
+            <div class="memory-keys">
+                <button onclick="memoryClear()" title="Memory Clear">MC</button>
+                <button onclick="memoryRecall()" title="Memory Recall">MR</button>
+                <button onclick="memoryPlus()" title="Memory Add">M+</button>
+                <button onclick="memoryMinus()" title="Memory Subtract">M-</button>
+            </div>
+
+            <div class="keys">
+                <button class="op-key" onclick="clearDisplay()">C</button>
+                <button class="op-key" onclick="clearEntry()">CE</button>
+                <button class="op-key" onclick="appendOperator('/')">÷</button>
+                <button class="op-key" onclick="appendOperator('*')">×</button>
+                
+                <button onclick="appendNumber('7')">7</button>
+                <button onclick="appendNumber('8')">8</button>
+                <button onclick="appendNumber('9')">9</button>
+                <button class="op-key" onclick="appendOperator('-')">-</button>
+                
+                <button onclick="appendNumber('4')">4</button>
+                <button onclick="appendNumber('5')">5</button>
+                <button onclick="appendNumber('6')">6</button>
+                <button class="op-key" onclick="appendOperator('+')">+</button>
+                
+                <button onclick="appendNumber('1')">1</button>
+                <button onclick="appendNumber('2')">2</button>
+                <button onclick="appendNumber('3')">3</button>
+                <button class="equal-key" onclick="calculate()">=</button>
+                
+                <button class="zero-key" onclick="appendNumber('0')">0</button>
+                <button onclick="appendNumber('.')">.</button>
+            </div>
+        </div>
+
+        <div class="history-panel">
+            <h3>History (Last 5)</h3>
+            <ul id="history-list">
+                <li class="empty-msg">Belum ada perhitungan</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

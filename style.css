@@ -1,0 +1,220 @@
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-color: #ffffff;
+    --accent-color: #00f2ff; /* Warna Cyan Neon */
+    --secondary-accent: #ff0055; /* Warna Pink Neon */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Background Gradasi Menarik */
+    background: linear-gradient(45deg, #1a1a2e, #16213e, #2b1055);
+    overflow: hidden; /* Mencegah scroll bar */
+}
+
+/* Menambahkan ornamen lingkaran cahaya di background */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+body::before {
+    background: var(--secondary-accent);
+    top: 10%;
+    left: 20%;
+    filter: blur(120px);
+}
+
+body::after {
+    background: var(--accent-color);
+    bottom: 10%;
+    right: 20%;
+    filter: blur(120px);
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Style Kalkulator Utama */
+.calculator {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    width: 320px;
+}
+
+.display-container {
+    margin-bottom: 15px;
+    text-align: right;
+}
+
+.history-preview {
+    height: 20px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+}
+
+#display {
+    width: 100%;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.3);
+    border: none;
+    border-radius: 10px;
+    color: var(--text-color);
+    font-size: 2rem;
+    text-align: right;
+    padding: 10px;
+    outline: none;
+}
+
+/* Tombol Memory */
+.memory-keys {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.memory-keys button {
+    background: transparent;
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 5px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.memory-keys button:hover {
+    text-shadow: 0 0 10px var(--accent-color);
+}
+
+/* Tombol Angka & Operasi */
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    height: 50px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-color);
+    transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Warna khusus untuk operator */
+.op-key {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* Tombol Sama Dengan */
+.equal-key {
+    grid-row: span 2; /* Membuat tombol = tinggi */
+    height: 100% !important;
+    background: var(--accent-color);
+    color: #000;
+    font-weight: bold;
+}
+
+.equal-key:hover {
+    background: #fff;
+    box-shadow: 0 0 15px var(--accent-color);
+}
+
+.zero-key {
+    grid-column: span 2; /* Tombol 0 lebar */
+}
+
+/* Style Panel History */
+.history-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    width: 200px;
+    color: white;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.history-panel h3 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 5px;
+}
+
+#history-list {
+    list-style: none;
+}
+
+#history-list li {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(0,0,0,0.2);
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.empty-msg {
+    font-style: italic;
+    opacity: 0.5;
+    font-size: 0.8rem !important;
+}
+
+/* Responsive Mobile Design */
+@media (max-width: 600px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .history-panel {
+        width: 320px;
+        max-height: 150px;
+    }
+    
+    body::before, body::after {
+        filter: blur(80px); /* Kurangi blur di mobile agar performa lancar */
+    }
+}
